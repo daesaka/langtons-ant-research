@@ -1,0 +1,5 @@
+Appendix matches Python and C++: 24 52 printed groups
+Lengths, black counts, phases, stage counts, unique gap and final bits passed
+Odd signed-axis offsets before reduction: [-4, -2, 1, 2, 4, 7]
+Signed order checked from printed gaps for n=10 and 12 through 451
+All prefix maps agree with step-by-step frames for n=21,22,30,101,450,451,452
