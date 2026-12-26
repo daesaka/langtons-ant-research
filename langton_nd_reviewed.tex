@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lexmax}{\operatorname{lexmax}}
+\newcommand{\eps}{\varepsilon}
+% Companion source for the appendix audit.
+\title{Exact Highway Periods and Transient Times in a Cyclic-Frame Generalization of Langton's Ant}
+\author{T. daesaka}
+\date{26 December 2026}
+\hypersetup{pdftitle={Exact Highway Periods and Transient Times in a Cyclic-Frame Generalization of Langton's Ant},pdfauthor={T. daesaka}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a two-colour generalization of Langton's ant on the infinite hypercubic lattice $\Z^n$. The walker carries a signed ordered coordinate frame. At each step the walker cyclically shifts the frame, changes one sign according to the colour of the occupied cell, and flips that colour. The next step follows the new first frame vector. Starting from a uniformly white lattice, we establish by a computer-assisted argument that a translating highway occurs for $n=10$ and for every integer $n\geq12$. The minimal transient time is $T(n)=16n^2-8n+2$, the primitive colour period is $Q(n)=14n^2+44n+10$, and the minimal translational period is
+$P(n)=Q(n)n(1+\one_{5\mid n})/\gcd(n,10)$.
+The proof represents the transient and the periodic trace by finite families of gap words, converts the resulting trajectories to piecewise-affine integer-coordinate descriptions, and verifies colour consistency using exact integer-set operations with the dimension as an unbounded parameter. A nonzero invariant linear projection bounds the number of potentially intersecting translated blocks. The dimension-dependent factor in $P$ is the order of a signed permutation of the coordinate frame. The result concerns the all-white initial condition and the stated update rule. We make no general attraction claim.
+\end{abstract}
+\noindent\textbf{Keywords:} Langton's ant; mobile automata; discrete dynamical systems; hypercubic lattice; eventual periodicity; computer-assisted proof.\\
+\textbf{2020 MSC:} 37B15, 68Q80.
+\section{Introduction}
+Langton's ant is a minimal mobile automaton whose local interactions with a two-colour square lattice produce surprisingly intricate global dynamics \cite{langton,gale}. From an initially uniform lattice, the familiar two-dimensional ant develops a translating pattern with period 104 after a transient of approximately ten thousand steps. The computation of this trajectory is elementary, but the structure of its long-time dynamics is subtle. The complexity of the automaton is underscored by universality results \cite{complexity}. The recent counterexample of Gundersen \cite{gundersen} shows that the standard 104-step highway is not an inevitable outcome of arbitrary finite perturbations of the uniform square lattice.
+
+There are several inequivalent extensions of the ant beyond the square lattice. Bunimovich studied related many-dimensional Lorentz cellular automata \cite{bunimovich}. Hamann investigated three-dimensional ants with a richer alphabet of turning instructions and classified their highways \cite{hamann}. Dorbec and Gajardo \cite{dorbec} distinguished a particle model, whose internal state is its velocity, from a model in which the walker carries an orthogonal frame. Our rule belongs to the latter type. A different arbitrary-dimensional construction with ordered axes and finite toroidal memory was studied by Lummerzheim \cite{lummerzheim}. More recently, Gajardo, Lutfalla and Rao \cite{gajardoHighways} and Lutfalla \cite{lutfalla} investigated multiple highways in multicolour planar ants.
+
+We study the dependence of the dynamics on the dimension for one binary cyclic-frame rule. Our contribution is an explicit highway theorem from the all-white initial state in all but finitely many dimensions. It gives the transient time, the shortest period of the colour trace and the extra factor needed for a translation of the trajectory. We make no priority claim for the frame construction or the particular local rule.
+
+\section{Model and main result}
+Let $n\geq2$ and let $c_t:\Z^n\to\{0,1\}$ denote the cell colour immediately before step $t$, with $0$ white and $1$ black. Write $x_t$ for the walker's position and
+$A_t=(a_{t,0},\ldots,a_{t,n-1})$ for an ordered signed permutation of the standard basis of $\Z^n$. The initial state has $x_0=0$, $A_0=(e_0,\ldots,e_{n-1})$, and $c_0\equiv0$. We identify $A_t$ with the matrix whose columns are $a_{t,0},\ldots,a_{t,n-1}$. Put $b_t=c_t(x_t)$. The update is
+\begin{align}
+ A_{t+1}&=
+ \begin{cases}
+ (a_{t,1},a_{t,2},\ldots,a_{t,n-1},-a_{t,0}),&b_t=0,\\
+ (-a_{t,1},a_{t,2},\ldots,a_{t,n-1},a_{t,0}),&b_t=1,
+ \end{cases}\label{eq:update}\\
+ c_{t+1}(x)&=c_t(x)+\one_{x=x_t}\pmod 2,\qquad
+ x_{t+1}=x_t+a_{t+1,0}.\label{eq:step}
+\end{align}
+The convention at $n=2$ gives the classical ant up to reflection. For $n>2$ the two updates cannot be inverses, since each shifts the unsigned axes by one place. In odd dimension they reverse the orientation of the \emph{labelled frame}, since their determinants are $(-1)^n$. The update is accordingly best viewed as a signed coordinate permutation, not necessarily a single proper Euclidean rotation. The physical step direction is always orthogonal to the previous one. The unsigned axis of the step from $t$ to $t+1$ is $(t+1)\bmod n$, independently of colour.
+
+\begin{definition}
+A translating highway begins at time $T$ if some integer $P>0$ and vector $v\in\Z^n\setminus\{0\}$ satisfy the following conditions for every $t\geq T$.
+\[
+ b_{t+P}=b_t,\qquad x_{t+P}=x_t+v.
+\]
+The minimal transient is the smallest such $T$, and the translational period is the smallest positive $P$ at that time. The primitive colour period $Q$ is the smallest period of the periodic tail of $(b_t)$.
+\end{definition}
+The definition concerns the trace and the walker's trajectory, not a translation of the entire finite trail remaining behind it.
+
+\begin{theorem}[Cofinite-dimensional highway theorem]\label{thm:main}
+For the all-white initial condition and update \eqref{eq:update}--\eqref{eq:step}, a translating highway exists for $n=10$ and every integer $n\geq12$. The minimal transient, primitive colour period and minimal translational period are
+\begin{align}
+ T(n)&=16n^2-8n+2,\label{eq:T}\\
+ Q(n)&=14n^2+44n+10,\label{eq:Q}\\
+ P(n)&=\frac{nQ(n)}{\gcd(n,10)}(1+\one_{5\mid n}).\label{eq:P}
+\end{align}
+The proof is computer-assisted and rests on exact integer computations over a finite set of low-dimensional cases and an unbounded symbolic dimension parameter.
+\end{theorem}
+
+For $5\nmid n$, $P/(nQ)$ is $1$ in odd dimensions and $1/2$ in even dimensions. For $5\mid n$ it is $2/5$ or $1/5$, respectively. Hence $T,Q=\Theta(n^2)$ and $P=\Theta(n^3)$, despite the local rule having the same structure for every $n$. Table~\ref{tab:examples} illustrates this dependence.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected exact values furnished by Theorem~\ref{thm:main}. Values for $n\geq451$ follow from the symbolic proof, not from simulating a full translational period.}
+\label{tab:examples}
+\begin{tabular}{rrrr}
+\toprule
+Dimension $n$ & $T(n)$ & $Q(n)$ & $P(n)$\\
+\midrule
+10 & 1,522 & 1,850 & 3,700\\
+12 & 2,210 & 2,554 & 15,324\\
+13 & 2,602 & 2,948 & 38,324\\
+15 & 3,482 & 3,820 & 22,920\\
+100 & 159,202 & 144,410 & 2,888,200\\
+101 & 162,410 & 147,268 & 14,874,068\\
+450 & 3,236,402 & 2,854,810 & 256,932,900\\
+451 & 3,250,810 & 2,867,468 & 1,293,228,068\\
+1,000 & 15,992,002 & 14,044,010 & 2,808,802,000\\
+10,000 & 1,599,920,002 & 1,400,440,010 & 2,800,880,020,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Candidate trace and affine representation}\label{sec:trace}
+\subsection{Gap words}
+We first prescribe an infinite candidate colour trace, without yet assuming that it is realized by the automaton. A gap $d$ denotes the word $1\,0^{d-1}$. We use $d^{[k]}$ for $k$ consecutive copies of this gap. Let
+\[
+ L=2n+1,\qquad M=2n-1,\qquad K=2n-2.
+\]
+The initial word $u_n$ consists of $2n$ zeros followed by the gaps in Appendix~\ref{app:words}. The repeating word $v_n$ is the second gap list in that appendix. Direct summation gives
+\begin{equation}
+ |u_n|=T(n),\quad |v_n|=Q(n),\quad
+ \#_1(u_n)=11n-2,\quad \#_1(v_n)=7n+41.\label{eq:counts}
+\end{equation}
+The candidate trace is $u_nv_n^\infty$. Since $v_n$ contains a unique gap of length 3 for $n\geq10$, its cyclic gap word is primitive. Any period of the infinite repetition must preserve the start of that gap modulo $Q$. Thus every such period is a multiple of $Q$, which is itself a period. Moreover, the final symbol of $u_n$ is 0 and the final symbol of $v_n$ is 1. If the candidate trace is correct, no periodic tail can begin before $T$. Any period of an earlier tail must be a multiple of $Q$, but $b_{T-1}$ and the symbols one or more such periods later differ.
+
+\subsection{Local affine transformations}
+A prescribed colour can be described by an affine map taking a vector in the new local frame to its coordinates in the old one. All vector indices below are reduced modulo $n$. Set
+\begin{align}
+ W(z)_i&=\sigma_i^W z_{i-1}+\one_{i=1},&
+ \sigma_i^W&=\begin{cases}-1&i=0,\\1&i\ne0,\end{cases}\\
+ B(z)_i&=\sigma_i^B z_{i-1}-\one_{i=1},&
+ \sigma_i^B&=\begin{cases}-1&i=1,\\1&i\ne1.\end{cases}
+\end{align}
+Here $W$ represents a white update and $B$ a black update. Products are composed as maps from right to left, so the prefix with chronological colours $0,1$ is $W\circ B$ and its endpoint is $WB(0)$. The linear parts of both maps are signed $n$-cycles whose $n$th powers equal $-I$. Their affine fixed points are, respectively,
+\[
+ c^W=\tfrac12(-1,1,\ldots,1),\qquad c^B=-\tfrac12(1,\ldots,1).
+\]
+It follows that $W^{2n}=B^{2n}=\mathrm{id}$. In particular, a complete gap of length $L$ or 1 has map $B$.
+
+Each prescribed prefix is an affine map of the form
+\begin{equation}
+ H(z)_i=s_i z_{i-h}+w_i,\qquad s_i\in\{-1,1\},\quad w_i\in\Z,\quad 0\leq h<n.\label{eq:affine}
+\end{equation}
+For $H=(h,s,w)$ and $H'=(h',s',w')$, composition is
+\[
+ (H\circ H')(z)_i=s_i s'_{i-h}z_{i-h-h'}+w_i+s_iw'_{i-h}.
+\]
+These rules permit an exact computation of all prefix maps by treating $n$ as an indeterminate. In the implementation, $h$ and the start indices of intervals on which $(s_i,w_i)$ is constant are affine integer functions of $n$. Their order (and reduction modulo $n$) is certified for all $n$ at least the specified lower bound by checking an inequality at that bound and the slope of its difference.
+
+\subsection{Compression into stages}\label{sec:stages}
+The leading white word is a single stage with $j=0$ and $0\le r<2n$. Consecutive copies of a gap of length $L$ or 1 are grouped into a stage. Other runs have constant repetition counts and are expanded one gap at a time. The resulting transient contains 26 stages, and the repeating block contains 58, independent of $n$. A stage is described by a prefix map $G$, a repeat count $k(n)$ and a gap length $d(n)$. Each visit is indexed by $(j,r)$, where $0\leq j<k(n)$ and $0\leq r<d(n)$. For gap stages the position in the relevant block's reference frame is
+\begin{equation}
+ p(j,r)=
+ \begin{cases}
+ GB^j(0),&r=0,\\
+ GB^{j+1}W^{r-1}(0),&r>0.
+ \end{cases}\label{eq:stage}
+\end{equation}
+When $d$ is neither $1$ nor $L$ we have $k=1$, so this formula still applies. The first white stage has position $W^r(0)$.
+
+For clarity, the elementary coordinate formula behind the symbolic verification can be given without matrices. With $0\leq a<2n$, write $t_U(a)=U^a(0)$, where $U=W,B$. Then
+\begin{equation}
+ t_W(a)_i=
+ \begin{cases}
+ 1& a<n,\ 0<i\leq a,\\
+ 1& n\leq a<2n,\ i>a-n,\\
+ -1& n\leq a<2n,\ i=0,\\
+ 0&\text{otherwise},
+ \end{cases}\label{eq:tw}
+\end{equation}
+where the comma in each condition denotes conjunction. The sign at output coordinate $i$ of the linear part of $B^a$ is negative exactly when
+\begin{equation}
+ (0<i\leq a<i+n)\quad\text{or}\quad(i=0,\ n\leq a<2n).\label{eq:signb}
+\end{equation}
+The coordinate $t_B(a)_i$ equals $-1$ in these cases and zero otherwise. The underlying permutation shifts by $a$ modulo $n$. In \eqref{eq:stage}, $j<2n$ and, when $r>0$, both $j+1$ and $r-1$ are less than $2n$ for the listed stages. Equations~\eqref{eq:affine}--\eqref{eq:signb} yield a finite piecewise-constant description of every coordinate of every stage, with pieces specified by linear integer inequalities in $(n,j,r,i)$. Reduction of the bounded expressions modulo $n$ uses a finite disjunction over wrap counts. No multiplication of two unbounded integer variables is needed for these coordinates.
+
+\section{Finite comparisons suffice for an infinite trace}
+Let $H_T$ denote the affine map induced by $u_n$ and $F$ the map induced by $v_n$, both expressed in the local coordinate convention of the preceding section. The predicted visit sets in block $k\geq0$ are $H_T F^k\mathcal V$, where $\mathcal V$ is the set of positions read during one prescribed copy of $v_n$ in its initial local frame. The set of transient visits is denoted by $\mathcal U$ in global coordinates, and $\mathcal U'=H_T^{-1}\mathcal U$. We count a block endpoint as the first visit of the next block only.
+
+\begin{lemma}[Symbolic affine block map]\label{lem:F}
+For every $n\geq21$, $F(z)=Sz+w$ is of the form \eqref{eq:affine} with $h=10$. The values of $s_i$ and $w_i$ are constant on the intervals listed in Table~\ref{tab:map}. Moreover,
+\[
+ \mathcal V\subseteq[-6,4]^n,\qquad \mathcal U'\subseteq[-8,8]^n.
+\]
+\end{lemma}
+\begin{proof}
+The composition of the finite stage-prefix families using \eqref{eq:affine} gives Table~\ref{tab:map}. The calculation is implemented in \texttt{bounds.py}. This computation also gives the range $[-4,2]$ for the translation components of every repeating-stage prefix and $[-5,2]$ for transient-stage prefixes. A partial block $B^j(0)$ or $B^{j+1}W^{r-1}(0)$ has each coordinate in $[-2,2]$ by \eqref{eq:tw}--\eqref{eq:signb}. The initial white stage satisfies the same bound. Thus $\mathcal V\subseteq[-6,4]^n$ and $\mathcal U\subseteq[-7,4]^n$. Finally the translation of $H_T$ has entries in $[-4,0]$, and its linear part is a signed permutation. Subtracting this translation from $\mathcal U$ gives coordinates in $[-7,8]$. Applying $A_T^{-1}$ gives $\mathcal U'\subseteq[-8,8]^n$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The map $F$ for dimensions $n\geq21$. Read down the left half, then down the right half. Each entry is valid from its start index to the index immediately preceding the next. The final entry ends at $n-1$.}
+\label{tab:map}
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+Start & $s_i$ & $w_i$ & Start & $s_i$ & $w_i$\\
+\midrule
+$0$ & $+1$ & $-2$ & $8$ & $+1$ & $-1$\\
+$1$ & $-1$ & $1$ & $11$ & $+1$ & $-2$\\
+$2$ & $-1$ & $-1$ & $n-4$ & $-1$ & $2$\\
+$3$ & $+1$ & $-1$ & $n-3$ & $+1$ & $0$\\
+$4$ & $-1$ & $-3$ & $n-2$ & $-1$ & $0$\\
+$5$ & $+1$ & $-3$ & $n-1$ & $+1$ & $-2$\\
+$7$ & $-1$ & $-1$ & & &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Uniform drift bound]\label{lem:drift}
+For $n\geq101$ let $g=\gcd(n,10)$ and $m=n/g$. There exists an integer linear functional $\ell$ with $m$ nonzero coefficients in $\{-1,1\}$ such that
+\[
+ \ell(Sz)=\ell(z),\qquad
+ \delta=\ell(w)<0,\qquad |\delta|\geq m/3.
+\]
+Consequently $\ell(F^d z)=\ell(z)+d\delta$.
+\end{lemma}
+\begin{proof}
+The coordinate permutation of $S$ consists of cycles of length $m$. Let $C$ be the cycle containing 0. The negative destination signs in Table~\ref{tab:map} occur at $1,2,4,7,n-4,n-2$. The sign product on $C$ is positive for each possible value $g\in\{1,2,5,10\}$: for $g=1$ it is the product of all six negative signs, for $g=2$ there are four negative signs on the even cycle, and for $g=5$ or $10$ there are none on $C$. Hence $\ell_0=1$, $\ell_{i+10}=s_{i+10}\ell_i$ on $C$ (indices modulo $n$), and $\ell_i=0$ off $C$ define an invariant functional.
+
+To compare $n$ with $n+10$, insert ten coordinates at index 11, retaining the old indices $0,\ldots,10$ and shifting all old indices $\geq11$ by ten. On the permutation graph this subdivides each edge originating at $1,\ldots,10$ exactly once. All inserted vertices have sign $+1$ and translation $-2$. The other edges and weights are unchanged (under the relabelling of the old vertices). The subdivision preserves the coefficients at old vertices. Each new coefficient equals that of the corresponding edge's initial vertex. Thus
+\[
+ \delta(n+10)-\delta(n)=-2\sum_{i=1}^{10}\ell_i(n).
+\]
+The sum at indices 1 through 10 is unchanged by the subdivision. The ten base cases are the small integer computations shown below.
+\begin{center}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+$n$ & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30\\
+\midrule
+$\delta(n)$ & $-4$ & $-3$ & $-12$ & $-5$ & $-10$ & $-3$ & $-8$ & $-5$ & $-8$ & $-5$\\
+$\delta(n+10)-\delta(n)$ & $-4$ & $-2$ & $-4$ & $-2$ & $-4$ & $-2$ & $-4$ & $-2$ & $-4$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This recurrence yields $-3\delta\geq m$ directly at $n=101,\ldots,110$. Under $n\mapsto n+10$ the left side increases by 12 or 6, and $m$ increases by $10/g$, no more than the former increment. Induction gives the bound and nonzero drift.
+\end{proof}
+
+\begin{lemma}[Uniform finite interaction range]\label{lem:lag}
+For $n\geq451$, any pair of visits in distinct recurring blocks can intersect only if their block indices differ by at most 5. Moreover, $F^k\mathcal V$ can meet $\mathcal U'$ only if $k\leq6$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:drift}, $\ell$ translates by $d\delta$ after $d$ blocks. The range of $\ell$ on $\mathcal V$ has width at most $10m$. The maximum absolute difference between the values on $\mathcal V$ and $\mathcal U'$ is at most $14m$. Hence equality of visited points is impossible for a relative lag $d>30$ between two recurring blocks or a lag $k>42$ from the transient.
+
+For $1\leq d\leq42$, choose $i=11+10(d-1)$. The chain of its last $d$ destinations lies in $[11,n-5]$ when $n\geq451$. All these destinations carry sign $+1$ and translation $-2$. It follows that $(F^d z)_i=z_1-2d$. If $z\in\mathcal V$, then $z_1\leq4$. For $d\geq6$ this coordinate is strictly less than $-6$, and for $d\geq7$ it is strictly less than $-8$. Combine these inequalities with the coordinate bounds in Lemma~\ref{lem:F}, and use invertibility of $H_T$ and $F$ to reduce two arbitrary recurring blocks to their relative lag. This gives both claims.
+\end{proof}
+
+\section{Exact verification of the prescribed infinite trace}
+\subsection{Colour consistency from the latest visit}
+An elementary criterion makes it unnecessary to maintain a symbolic array of cell colours. In the proposed trace a visit must read black exactly when there is a strictly earlier visit to the same point and the most recent such visit read white. It must read white if it is a first visit or if that latest visit read black. This is because every visit flips the cell, starting from all white.
+
+For fixed dimension this criterion is just an induction on visit time. To apply the same induction to the unbounded parameter $n$, use the stage coordinates from Section~\ref{sec:stages}. Within one block, for each pair of stages $a,b$, build the integer relation
+\begin{equation}
+ E_{ab}=\{(n,j,r,J,R):\ p_a(j,r)=p_b(J,R),\quad
+                (b,J,R)<_{\mathrm{lex}}(a,j,r)\}.\label{eq:intersection}
+\end{equation}
+Here the domain imposes both stage bounds and the indicated order. Across blocks, the order is automatic. For two recurring blocks separated by $d>0$, compare $F^d p_a(j,r)$ with $p_b(J,R)$. For a visit in block $k$ and a transient visit, compare $H_TF^k p_a(j,r)$ with the global transient position $p_b(J,R)$. In each case exclude pairs with at least one unequal coordinate. For example, within a block we remove from the ordered domain the set
+\[
+ \{(n,j,r,J,R):\exists i\in[0,n-1],\
+                  p_a(j,r)_i\ne p_b(J,R)_i\}.
+\]
+Each pair of unequal coordinate values gives a finite union of systems of linear integer constraints. Projection over $i$ and subtraction yield $E_{ab}$. The base coordinate partitions are checked for disjointness and coverage. Signed permutations and translations preserve these properties.
+
+Let $E_a$ be the union of these relations for the current stage, viewed as a map from $(j,r)$ to $(s,J,R)$. In the recurring calculation, stage numbers start at zero. A recurring predecessor in stage $b$ at lag $d$ has $s=b-58d$, and a transient predecessor has $s=b-1000$. The latter indices precede every applicable recurring index. Thus $L_a=\lexmax E_a$ selects the most recent visit. Its restriction to white predecessors has domain equal to the predicted black reads. In a gap stage this domain must consist of precisely the visits with $r=0$. In the leading white stage it must be empty. We test both set differences for emptiness.
+
+For example, in a run of $L$-gaps, $p(j,1)=GB^{j+1}(0)=p(j+1,0)$ whenever the next gap is in the run. No intervening visit is at that point, since $W^a(0)\ne0$ for $1\le a<2n$ by \eqref{eq:tw}. Thus a white read at $(j,1)$ accounts for the black read at $(j+1,0)$.
+
+\subsection{Phase filter and symbolic tests}
+In a return to the same point, each axis is used an even number of times. The axis counts differ by at most one, so they must all be equal. The elapsed time is therefore divisible by $2n$. The recurring-block computation uses this necessary condition and selected coordinate comparisons before testing all coordinates.
+
+Relative to the start of $u_n$ or $v_n$, each stage starts at a polynomial in $n$ of degree at most two with even quadratic coefficient. Summing the preceding stage lengths $kd$ in Appendix~\ref{app:words} gives a visit phase $an+b+j+r$ modulo $2n$, with $a\in\{0,1\}$ and $-6\le b\le9$. In a compressed run the gap length is $1$ modulo $2n$. In every other stage $j=0$. Since $Q\equiv10$ and $T\equiv2\pmod{2n}$, the block offset $c$ is $10d$ at lag $0\le d\le5$, or $2+10k$ for a transient comparison with $0\le k\le6$. The reduced time difference satisfies
+\[
+ \left|(a-a')n+(b-b')+(j+r)-(J+R)+c\right|
+ \le n+15+4n+62=5n+77<6n
+\]
+for $n\ge451$, using $0\le j+r,J+R\le4n$. Thus testing multiples $2nh$ with $-10\le h\le10$ covers every possible coincidence. The transient-only test uses no phase filter.
+
+The integer sets and maps are manipulated using ISL, an integer-set library implementing exact arithmetic \cite{isl}. The unbounded dimension is an integer parameter, not a loop over samples. The computation is divided as follows.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Transient:} for all $n\geq21$, construct the 26 transient stages and the first prescribed black visit at $T$. For every stage verify the equality of actual and required black domains. All 27 checks pass.
+\item \textbf{Recurring blocks:} for all $n\geq451$, construct the predecessor maps for lags $0,\ldots,5$ between copies of $v_n$ (lag 0 includes only strictly earlier visits in the same copy). Compute also the maps to the transient for block indices $0,\ldots,6$. Lemma~\ref{lem:lag} excludes all additional predecessors.
+\item \textbf{Startup and stationarity:} for each block $k=0,\ldots,7$ and each of its 58 stages, unite the applicable predecessor maps and test colour consistency using the latest visit. All 464 stage-domain checks pass. For $k\geq7$ all possible recurring lags are available and no transient contact is possible. The predecessor maps, projected back to the local reference frame, are the same as for block 7. Therefore the checks prove the infinite sequence of recurring blocks by induction.
+\end{enumerate}
+
+Rebuilding the relations from the stage formulas with an empty cache reproduced the symbolic checks. The maps for lags 2 through 5 and for transient contacts at indices 1 through 6 were in fact empty, a stronger property than the coarse bounds require. Table~\ref{tab:certificate} summarizes the computations. ISL tests emptiness on the full parameter domain. Neither the use of a finite lag list nor of a fixed number of stages imposes an upper bound on $n$.
+
+\begin{table}[htbp]
+\centering
+\caption{Components of the exact computational verification. The symbolic results apply simultaneously to every dimension in the indicated unbounded range.}
+\label{tab:certificate}
+\begin{tabular}{p{.45\linewidth}p{.25\linewidth}r}
+\toprule
+Test & Dimension domain & Result\\
+\midrule
+Transient colour domains & $n\geq21$ & 27/27\\
+Intra-/inter-block comparisons & $n\geq451$ & lags 0--5\\
+Transient contact comparisons & $n\geq451$ & indices 0--6\\
+Combined recurring colour domains & $n\geq451$ & 464/464\\
+Direct finite-dimensional certificates & $n=10,12,\ldots,450$ & 440/440\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verification of the remaining dimensions}\label{sec:finite}
+For each of the 440 dimensions in $\{10\}\cup\{12,\ldots,450\}$, compute $H_T,F$ and an invariant functional on the cycle containing coordinate 0 by directly composing the prescribed words. The coefficient vector is checked to be invariant and its displacement $\delta$ is checked to be nonzero. Reversing the functional if necessary gives $\delta<0$. The implementation includes the endpoints of both words when bounding the projections. This can only enlarge the intervals. If $[q_-,q_+]$ and $[t_-,t_+]$ enclose the projections of $\mathcal V$ and $\mathcal U'$, respectively, the largest potentially intersecting lags are bounded by
+\begin{align*}
+ D&=\left\lfloor\frac{q_+-q_-}{-\delta}\right\rfloor,\\
+ K_0&=\begin{cases}
+ \left\lfloor(q_+-t_-)/(-\delta)\right\rfloor,&q_+\geq t_-,\\
+ -1,&q_+<t_-.
+ \end{cases}
+\end{align*}
+Only the first $\max(D,K_0+1)+1$ recurring blocks need be checked directly, because in the last verified block all possible inter-block lag maps are present and the transient can no longer interact. The subsequent blocks have the same relative predecessor structure. This reasoning is the fixed-dimensional counterpart of Lemma~\ref{lem:lag} and the stationarity argument above.
+
+The accompanying C++ program \texttt{short\_verify.cpp} records visits by means of a hash table of currently black sites and checks the actual colour against the prescribed word at every step. On a hash match the program reconstructs the earlier position from the last checkpoint at or before that visit and at most $n-1$ signed steps. It tests coordinate equality and aborts on a collision. The hash serves only as an index. All 440 cases pass (1,785,824,132 verified steps in total). The recorded cases require at most 20 recurring blocks. In particular, the finite verification does not depend on an empirical test for a long apparent period.
+
+For $n=10$, $12\leq n\leq25$, $n=37$ and $n=50$, the colour trace over three recurring blocks and the order of the frame permutation were also checked directly by an independently written small-dimensional implementation storing the complete signed frame and lattice coordinate tuples. All 17 additional checks passed. The scripts and per-dimension logs needed to reproduce these checks accompany the manuscript.
+
+\section{Period and minimality}
+We have proved that the trace is $u_nv_n^\infty$ in the dimensions of Theorem~\ref{thm:main}. The unsigned shift of $S$ is $Q\bmod n=10\bmod n$. We can calculate the negative signs of $S$ directly, even below the threshold of Table~\ref{tab:map}.
+
+For $Q$ white steps, the negative signs would occur at $0,\ldots,9$, since $Q\equiv10\pmod{2n}$. Changing the read at local time $t$ to black toggles the signs at $t$ and $t+1$ modulo $n$ relative to this baseline. Hence a run of $k$ gaps of length $1$ or $L$ starting at $t$ toggles only $t$ and $t+k$ after cancellation. For any other gap starting at $t$, toggle both $t$ and $t+1$. In all cases advance $t$ by the full length of the run or gap. Applying this count to the recurring list in Appendix~\ref{app:words} leaves precisely the negative destinations
+\[
+ -4,\;-2,\;1,\;2,\;4,\;7\pmod n.
+\]
+These are distinct for $n=10$ and $n\ge12$. Each unsigned cycle has length $m=n/g$, where $g=\gcd(n,10)$, and consists of one residue class modulo $g$. Its sign product is negative exactly when the class contains an odd number of these offsets. The order of $S$ is $m$ if all products are positive and $2m$ otherwise.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$g=\gcd(n,10)$ & Residues with odd negative count & $\ord(S)$\\
+\midrule
+1 & none & $m$\\
+2 & none & $m$\\
+5 & 3, 4 & $2m$\\
+10 & 1, 2, 4, 6, 7, 8 & $2m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\ord(S)=m(1+\one_{5\mid n})$, in agreement with the separate checks in Section~\ref{sec:finite}.
+
+Write $h=\ord(S)$. The map $F^h$ is a translation by $v_*=\sum_{j=0}^{h-1}S^jw$. Since $\ell(v_*)=h\delta\ne0$, the global displacement $A_Tv_*$ is nonzero. This gives a highway of period $hQ$ starting at $T$.
+
+Conversely, every translational period is a multiple $pQ$ of the primitive colour period. With $D_t=x_{t+1}-x_t$, the block representation gives
+\[
+ D_{t+pQ}=A_T S^p A_T^{-1}D_t\qquad(t\ge T).
+\]
+This includes the last step of a block, whose endpoint is the first position of the next block. Translation requires $D_{t+pQ}=D_t$. Any $n$ consecutive step vectors form a signed coordinate basis, so $S^p=I$. Hence $h$ divides $p$, proving minimality in \eqref{eq:P}. Section~\ref{sec:trace} proves minimality of $T$ and $Q$. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}
+Let $N(t)$ be the number of black cells immediately before step $t$. For $n$ covered by Theorem~\ref{thm:main},
+\[
+ N(T)=16n^2-30n+6,
+ \qquad
+ N(T+(k+1)Q)-N(T+kQ)=14n^2+30n-72
+\]
+for every integer $k\geq0$.
+\end{corollary}
+\begin{proof}
+Every white read increases $N$ by one and every black read decreases it by one. Apply \eqref{eq:counts} to the transient and to a recurring block, respectively.
+\end{proof}
+
+\section{Discussion and limitations}
+The striking feature of the cyclic-frame rule is that the arithmetic structure of the signed permutation separates the colour dynamics from the physical translational dynamics. The primitive colour period grows quadratically, but an additional factor depending on $\gcd(n,10)$ and divisibility by five is required to recover the frame. The argument of Sections~4--6 makes it possible to establish the result on an infinite dimension range without ever simulating a complete translational period in those dimensions.
+
+In exploratory simulations under \eqref{eq:update}, translating highways with periods $108$, $228$, $17{,}290$, $740{,}106$ and $252{,}032$ were identified for $n=3,6,7,9,11$, respectively. For $n=4,5,8$, no highway was detected over $12\times10^6$ steps per dimension in the earlier exploratory runs. These observations do not constitute a proof of nonformation, and those dimensions are not included in Theorem~\ref{thm:main}.
+
+Potential directions include deriving the finite gap lists by a shorter analytic mechanism, replacing the current integer-set computation by a proof in an independently checked proof assistant, studying the exceptional low-dimensional dynamics, and relaxing the uniform initial condition. The method of bounded predecessor comparisons may also apply to other rules whose local frames admit a finite signed-permutation action and a nonzero invariant projection.
+
+\paragraph{Data and code availability.}
+The companion repository for the verification materials is
+\url{https://github.com/daesaka/langtons-ant-research}.
+The companion materials comprise the Python/ISL and C++17 verification programs, explicit gap lists, finite-case CSV results, exact symbolic predecessor relations and logs, and instructions to regenerate those relations from scratch. They are distributed separately from the manuscript.
+The verification uses exact integer arithmetic. It has not been formalized in a proof assistant, and no independent external reproduction or peer review is claimed. The verification software and ISL are part of the trusted computational base.
+
+\paragraph{AI use and contributions.}
+The human contributor initiated the investigation, proposed the high-dimensional extension and directed the exploratory and proof tasks. OpenAI ChatGPT was used extensively for model development, numerical experiments, pattern discovery, the derivation and implementation of the computer-assisted proof, literature searching, and drafting this manuscript. The computational checks and source are provided to enable scrutiny of the AI-assisted derivation. AI is not listed as an author.
+
+\appendix
+\section{Explicit gap lists}\label{app:words}
+These lists uniquely specify the candidate colour trace. The $2n$ leading white reads preceding the first list are not represented by a black gap. The first black read of the recurring block is at time $T$.
+\begin{align*}
+\text{Transient gaps:}\qquad & L^{[2n-2]},\ 1^{[2n-1]},\ 2,\ L^{[n-3]},\ 2^{[2]},\ L^{[2n-5]},\ 1,\ 2,\ L^{[n-3]},\\
+& 2,\ 1^{[n-3]},\ n+4,\ K,\ n+3,\ K,\ n+3,\ 2n-4,\ 2,\ 1,\\
+& L^{[2n-3]},\ 1,\ 3,\ 1,\ L.\\[4pt]
+\text{Recurring gaps:}\qquad &L^{[n-6]},\ 2,\ M,\ n+4,\ M^{[3]},\ n+4,\ K,\ M,\ n+4,\ K,\\
+&1,\ L^{[2n-3]},\ 1,\ 2,\ M^{[2]},\ n+4,\ M,\ K,\ n+4,\ M,\ K,\\
+&1^{[4]},\ L^{[2n-6]},\ 1,\ 2,\ M,\ n+4,\ M^{[2]},\ n+3,\ M^{[2]},\\
+&n+3,\ M,\ K,\ M,\ n+5,\ M,\ K,\ M,\ n+5,\ M,\ 2n-3,\\
+&M^{[2]},\ n+7,\ M,\ 2n-3,\ 1,\ L^{[2n-3]},\ 1,\ 3,\ K,\ 2,\ 1^{[3]}.
+\end{align*}
+\section{Reproduction protocol}\label{app:repro}
+\small
+The following commands, run from the root of the companion verification materials, reproduce the certificates on Linux with Python 3.9 or later, \texttt{libisl.so.23} and a C++17 compiler with the GNU standard library. A clean rebuild of the integer relations takes longer than checking the supplied relation files.
+\begin{verbatim}
+unset PYTHONOPTIMIZE
+NMIN=21 python3 nd_symbolic/bounds.py
+NMIN=21 python3 nd_symbolic/verify_symbolic.py
+NMIN=451 python3 nd_symbolic/tail.py check
+g++ -O3 -std=c++17 nd_symbolic/short_verify.cpp -o short_verify
+for n in 10 $(seq 12 450); do ./short_verify "$n" || exit 1; done
+python3 independent_small.py
+\end{verbatim}
+\newpage
+\noindent To regenerate the relations from scratch, run the following commands on a fresh copy of the archive.
+\begin{verbatim}
+unset PYTHONOPTIMIZE
+mv nd_symbolic/cache451 nd_symbolic/cache451.saved || exit 1
+for d in $(seq 0 5); do
+  NMIN=451 python3 nd_symbolic/tail.py lag "$d" || exit 1
+done
+for k in $(seq 0 6); do
+  NMIN=451 python3 nd_symbolic/tail.py trans "$k" || exit 1
+done
+NMIN=451 python3 nd_symbolic/tail.py check
+\end{verbatim}
+Run Python with assertions enabled (no \texttt{-O} or \texttt{-OO}, and \texttt{PYTHONOPTIMIZE} unset). Some checks run inside assertions. The finite-case C++ checker rejects colour mismatches and coordinate-hash collisions. The auxiliary independent small-dimensional checker directly simulates three colour periods and verifies the primitive period and signed permutation order. This is a finite cross-check.
+
+Two additional checks are available in the companion archive. Running \texttt{python3 audit\_appendix.py} compares the gap lists in the supplied \LaTeX{} source with both implementations. Running \texttt{python3 audit\_no\_phase.py} reuses the coordinate partitions and recomputes the predecessor maps without the phase filter. All $(6+7)\cdot58=754$ maps agree by mutual inclusion.
+
+\normalsize
+\begin{thebibliography}{99}
+\bibitem{langton} C. G. Langton, Studying artificial life with cellular automata, \emph{Physica D} \textbf{22} (1986), 120--149. \href{https://doi.org/10.1016/0167-2789(86)90237-X}{doi:10.1016/0167-2789(86)90237-X}.
+\bibitem{gale} D. Gale, J. Propp, S. Sutherland and S. Troubetzkoy, Further travels with my ant, \emph{The Mathematical Intelligencer} \textbf{17}(3) (1995), 48--56. \href{https://arxiv.org/abs/math/9501233}{arXiv:math/9501233}.
+\bibitem{complexity} A. Gajardo, A. Moreira and E. Goles, Complexity of Langton's ant, \emph{Discrete Applied Mathematics} \textbf{117} (2002), 41--50. \href{https://doi.org/10.1016/S0166-218X(00)00334-6}{doi:10.1016/S0166-218X(00)00334-6}.
+\bibitem{bunimovich} L. A. Bunimovich, Many-dimensional Lorentz cellular automata and Turing machines, \emph{International Journal of Bifurcation and Chaos} \textbf{6} (1996), 1127--1135.
+\bibitem{hamann} H. Hamann, Definition and behavior of Langton's ant in three dimensions, \emph{Complex Systems} \textbf{14} (2003), 263--268. \href{https://doi.org/10.25088/ComplexSystems.14.3.263}{doi:10.25088/ComplexSystems.14.3.263}.
+\bibitem{dorbec} P. Dorbec and A. Gajardo, Langton's flies, \emph{Journal of Physics A: Mathematical and Theoretical} \textbf{41} (2008), 405101. \href{https://doi.org/10.1088/1751-8113/41/40/405101}{doi:10.1088/1751-8113/41/40/405101}.
+\bibitem{lummerzheim} J. Lummerzheim, Inversion, ring formation and randomness testing of different extensions of the Langton's ant algorithm on multidimensional tori for the creation of Langton's ant-based cryptosystems, Technical University of Cologne, \href{https://epb.bibl.th-koeln.de/files/1697/Lummerzheim_ant-based_cryptosystems.pdf}{institutional repository}.
+\bibitem{gajardoHighways} A. Gajardo, V. H. Lutfalla and M. Rao, Ants on the highway, \emph{Natural Computing} \textbf{24} (2025), 497--509. \href{https://doi.org/10.1007/s11047-025-10018-9}{doi:10.1007/s11047-025-10018-9}. \href{https://arxiv.org/abs/2409.10124}{arXiv:2409.10124}.
+\bibitem{lutfalla} V. Lutfalla, The LLLR generalised Langton's ant, \href{https://arxiv.org/abs/2506.10482}{arXiv:2506.10482} (2025).
+\bibitem{gundersen} B. Gundersen, Langton's ant need not build a highway, \href{https://hexagonmath.org/2612.04270v1}{hexagon:2612.04270v1} (2026).
+\bibitem{isl} S. Verdoolaege, isl: An integer set library for the polyhedral model, in \emph{Mathematical Software -- ICMS 2010}, Springer, 2010, 299--302. \href{https://doi.org/10.1007/978-3-642-15582-6_49}{doi:10.1007/978-3-642-15582-6\_49}.
+\end{thebibliography}
+\end{document}
