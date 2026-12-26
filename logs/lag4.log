@@ -1,0 +1,10 @@
+time 14 44 10
+time 16 -8 2
+prepared lag 4
+progress lag 4 0
+progress lag 4 10
+progress lag 4 20
+progress lag 4 30
+progress lag 4 40
+progress lag 4 50
+finished lag 4

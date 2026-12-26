@@ -1,0 +1,12 @@
+21 21 -4 -4
+22 11 -3 -2
+23 23 -12 -4
+24 12 -5 -2
+25 5 -10 -4
+26 13 -3 -2
+27 27 -8 -4
+28 14 -5 -2
+29 29 -8 -4
+30 3 -5 -2
+projection bound established via ten-coordinate insertion; n>=101
+collision cutoff for n>=451: Q lags <=5; transient k<=6

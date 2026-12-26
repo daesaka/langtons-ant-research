@@ -1,0 +1,44 @@
+time 14 44 10
+time 16 -8 2
+prep Qlag0 0 0
+prep Qlag0 0 20
+prep Qlag0 0 40
+prep Qfast 1 0
+prep Qfast 1 20
+prep Qfast 1 40
+prepared lag 0
+lag 0 stage 0 pairs 1
+progress lag 0 0
+lag 0 stage 1 pairs 1
+progress lag 0 10
+lag 0 stage 12 pairs 1
+lag 0 stage 13 pairs 2
+lag 0 stage 14 pairs 1
+lag 0 stage 15 pairs 3
+progress lag 0 20
+lag 0 stage 24 pairs 1
+lag 0 stage 25 pairs 2
+lag 0 stage 26 pairs 1
+lag 0 stage 27 pairs 3
+progress lag 0 30
+lag 0 stage 38 pairs 1
+lag 0 stage 39 pairs 1
+lag 0 stage 40 pairs 1
+progress lag 0 40
+lag 0 stage 41 pairs 1
+lag 0 stage 42 pairs 1
+lag 0 stage 43 pairs 1
+lag 0 stage 46 pairs 1
+lag 0 stage 47 pairs 1
+lag 0 stage 48 pairs 1
+lag 0 stage 49 pairs 1
+lag 0 stage 50 pairs 1
+progress lag 0 50
+lag 0 stage 51 pairs 1
+lag 0 stage 52 pairs 2
+lag 0 stage 53 pairs 1
+lag 0 stage 54 pairs 3
+lag 0 stage 55 pairs 1
+lag 0 stage 56 pairs 1
+lag 0 stage 57 pairs 1
+finished lag 0

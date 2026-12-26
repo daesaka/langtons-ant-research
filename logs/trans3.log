@@ -1,0 +1,10 @@
+time 14 44 10
+time 16 -8 2
+prepared transient lag 3
+progress transient 3 0
+progress transient 3 10
+progress transient 3 20
+progress transient 3 30
+progress transient 3 40
+progress transient 3 50
+finished transient 3

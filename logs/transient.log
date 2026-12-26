@@ -1,0 +1,30 @@
+prep A 27.3
+prep B 39.68
+OK stage 0 collision stages 0 seconds 0.02
+OK stage 1 collision stages 2 seconds 0.63
+OK stage 2 collision stages 2 seconds 0.14
+OK stage 3 collision stages 2 seconds 0.05
+OK stage 4 collision stages 2 seconds 0.92
+OK stage 5 collision stages 1 seconds 0.06
+OK stage 6 collision stages 2 seconds 0.05
+OK stage 7 collision stages 2 seconds 2.04
+OK stage 8 collision stages 1 seconds 0.05
+OK stage 9 collision stages 2 seconds 0.06
+OK stage 10 collision stages 2 seconds 2.57
+OK stage 11 collision stages 1 seconds 0.14
+OK stage 12 collision stages 1 seconds 0.36
+OK stage 13 collision stages 4 seconds 0.72
+OK stage 14 collision stages 1 seconds 0.65
+OK stage 15 collision stages 1 seconds 1.03
+OK stage 16 collision stages 1 seconds 1.1
+OK stage 17 collision stages 1 seconds 0.54
+OK stage 18 collision stages 1 seconds 0.9
+OK stage 19 collision stages 1 seconds 0.2
+OK stage 20 collision stages 1 seconds 0.2
+OK stage 21 collision stages 2 seconds 21.75
+OK stage 22 collision stages 1 seconds 0.29
+OK stage 23 collision stages 3 seconds 0.44
+OK stage 24 collision stages 1 seconds 0.25
+OK stage 25 collision stages 2 seconds 2.05
+OK stage 26 collision stages 1 seconds 0.36
+transient True
